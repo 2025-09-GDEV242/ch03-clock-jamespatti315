@@ -11,6 +11,11 @@
  * 
  * @author Michael Kölling and David J. Barnes
  * @version 2016.02.29
+ * 
+ * this is the 24 hour style clock it goes in a big block of 24 hours which 
+ * rolls over,
+ * 
+ * code needs to track when hours rolls over and changes from AM to PM,
  */
 public class ClockDisplay
 {
