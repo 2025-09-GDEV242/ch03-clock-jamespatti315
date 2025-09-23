@@ -5,12 +5,18 @@
  * range of the clock is 00:00 (midnight) to 23:59 (one minute before 
  * midnight).
  * 
+ * needs to amend the approbbiate bit of am or pm .
  * The clock display receives "ticks" (via the timeTick method) every minute
  * and reacts by incrementing the display. This is done in the usual clock
  * fashion: the hour increments when the minutes roll over to zero.
  * 
  * @author Michael Kölling and David J. Barnes
  * @version 2016.02.29
+ * 
+ * new author James Patti,
+ * version 12 hours 9/22/25
+ * 
+ * for hindsight this the 12 hour style one.
  */
 public class ClockDisplay
 {
