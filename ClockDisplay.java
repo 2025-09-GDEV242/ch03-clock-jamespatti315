@@ -15,6 +15,12 @@
  * this is the 24 hour style clock it goes in a big block of 24 hours which 
  * rolls over,
  * 
+ * OK hard NOTES:
+ * 
+ * 24 HOUR INTERNAL
+ * TESTING IT WHEN TICK GOES TO 13TH, THIS ISN'T PERSONA 3 SO LETS FIX THIS!
+ * 
+ * 
  * code needs to track when hours rolls over and changes from AM to PM,
  */
 public class ClockDisplay
