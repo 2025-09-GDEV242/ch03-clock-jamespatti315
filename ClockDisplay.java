@@ -28,6 +28,8 @@ public class ClockDisplay
     private NumberDisplay hours;
     private NumberDisplay minutes;
     private String displayString;    // simulates the actual display
+                                     //space for potential rollover limit?
+    private NumberDisplay meridian;  //seeing what works but think we need to change display to add am/pm
     
     /**
      * Constructor for ClockDisplay objects. This constructor 
@@ -83,6 +85,20 @@ public class ClockDisplay
     {
         return displayString;
     }
+    /**
+     * Here lets begin making a method to deal with pesky overlap issue.
+     * thinking need a if statement, if goes over limit then we roll back hours.
+     * set if..then think we need to function call from object numberDisplay to change the limit?
+     * - James Patti edit.
+     */
+    
+    public void rollOver(){
+       if(numberDisplay(int limit) > 12) {
+         
+       }
+       
+        }
+    
     
     /**
      * Update the internal string that represents the display.
