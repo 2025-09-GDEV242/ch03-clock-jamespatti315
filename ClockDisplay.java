@@ -36,12 +36,13 @@ public class ClockDisplay
      * creates a new clock set at 00:00.
      * James edit, gonna need one for meridian. meridian must be int i think, as all other of same class,
      * can probably set to 1 or 0 for a pseudo-boolean am/pm setup.
+     * added meridician same as below
      */
     public ClockDisplay()
     {
         hours = new NumberDisplay(24);
         minutes = new NumberDisplay(60);
-        meridian = new NumberDisplay(1);
+        meridian = new NumberDisplay(2); // 0 for AM and 2 for pm or post meridian,
         updateDisplay();
     }
 
@@ -49,12 +50,15 @@ public class ClockDisplay
      * Constructor for ClockDisplay objects. This constructor
      * creates a new clock set at the time specified by the 
      * parameters.
+     * 
+     * added meridian as option, same as above
      */
-    public ClockDisplay(int hour, int minute)
+    public ClockDisplay(int hour, int minute,int meridianTime)
     {
         hours = new NumberDisplay(24);
         minutes = new NumberDisplay(60);
-        setTime(hour, minute);
+        meridian = new NumberDisplay(2);
+        setTime(hour, minute,meridianTime);
     }
 
     /**
@@ -73,11 +77,14 @@ public class ClockDisplay
     /**
      * Set the time of the display to the specified hour and
      * minute.
+     * 
+     * edit: lets now add the meridian, slowly but surely where getting something.
      */
-    public void setTime(int hour, int minute)
+    public void setTime(int hour, int minute, int meridianTime)
     {
         hours.setValue(hour);
         minutes.setValue(minute);
+        meridian.setValue(meridianTime);
         updateDisplay();
     }
 
