@@ -34,11 +34,14 @@ public class ClockDisplay
     /**
      * Constructor for ClockDisplay objects. This constructor 
      * creates a new clock set at 00:00.
+     * James edit, gonna need one for meridian. meridian must be int i think, as all other of same class,
+     * can probably set to 1 or 0 for a pseudo-boolean am/pm setup.
      */
     public ClockDisplay()
     {
         hours = new NumberDisplay(24);
         minutes = new NumberDisplay(60);
+        meridian = new NumberDisplay(1);
         updateDisplay();
     }
 
@@ -90,15 +93,25 @@ public class ClockDisplay
      * thinking need a if statement, if goes over limit then we roll back hours.
      * set if..then think we need to function call from object numberDisplay to change the limit?
      * - James Patti edit.
+     * 
+     * edit. alas this probably not needed for 24 hour version..but good 
+     * to help understand 12 one.
      */
     
-    public void rollOver(){
-       if(numberDisplay(int limit) > 12) {
+    //public void rollOver(){
+      // if(numberDisplay(int limit) > 12) {
          
-       }
+      // }
        
-        }
+     //   }
     
+     
+     
+     /*
+      * ok! here we need the merdian display, unsure how might be boolean 
+      * as it a condition where if can set it so that there a IF statement
+      * where if above 12 hours can display as pm...any before 12 am...yeah.
+      */
     
     /**
      * Update the internal string that represents the display.
