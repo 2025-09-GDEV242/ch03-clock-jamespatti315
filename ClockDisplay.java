@@ -42,7 +42,6 @@ public class ClockDisplay
     {
         hours = new NumberDisplay(24);
         minutes = new NumberDisplay(60);
-        meridian = new NumberDisplay(2); // 0 for AM and 2 for pm or post meridian,
         updateDisplay();
     }
 
@@ -53,11 +52,10 @@ public class ClockDisplay
      * 
      * added meridian as option, same as above
      */
-    public ClockDisplay(int hour, int minute,int meridianTime)
+    public ClockDisplay(int hour, int minute, int meridianTime)
     {
         hours = new NumberDisplay(24);
         minutes = new NumberDisplay(60);
-        meridian = new NumberDisplay(2);
         setTime(hour, minute,meridianTime);
     }
 
@@ -82,9 +80,15 @@ public class ClockDisplay
      */
     public void setTime(int hour, int minute, int meridianTime)
     {
-        hours.setValue(hour);
+        //lets make a 12 hour clock on this baby!
+        int hourDivision = hour % 12;    //12 a zero, there a more basic way but lost note, so remainder of hour(24) remainder of 12 works!
+            if(meridianTime == 1){
+                hourDivision += 12;  //the pms
+                
+            }
+    
+        hours.setValue(hourDivision);
         minutes.setValue(minute);
-        meridian.setValue(meridianTime);
         updateDisplay();
     }
 
@@ -125,7 +129,24 @@ public class ClockDisplay
      */
     private void updateDisplay()
     {
+        int originHours = hours.getValue();
+        String meridianAMPM;     //the string we will can...can cancacmitate from our int into a string for display.
+        int displayHour; // for the 12 hour style display, logic still 24 luckily.
+        if (originHours == 0) {
+            displayHour = 12;
+            meridianAMPM = " AM";
+        } else if (originHours < 12) {
+            displayHour = originHours;
+            meridianAMPM = " AM";
+        } else if (originHours == 12) {
+            displayHour = 12;
+            meridianAMPM = " PM";
+        } else {
+            displayHour = originHours - 12;
+            meridianAMPM = " PM";
+        }
+        
         displayString = hours.getDisplayValue() + ":" + 
-                        minutes.getDisplayValue();
+                        minutes.getDisplayValue() + "" + meridianAMPM;
     }
 }
